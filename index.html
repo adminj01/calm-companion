@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calm Companion</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="script.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="vibe-selector" class="centered">
+    <h1>🌼 Choose Your Calm Vibe</h1>
+    <div class="vibe-buttons">
+      <button onclick="setVibe('nature')">🌿 Nature</button>
+      <button onclick="setVibe('pastel')">💗 Pastel</button>
+      <button onclick="setVibe('cool')">🧊 Cool</button>
+      <button onclick="setVibe('sunset')">🌅 Sunset</button>
+      <button onclick="setVibe('ocean')">🌊 Ocean</button>
+      <button onclick="setVibe('forest')">🌲 Forest</button>
+      <button onclick="setVibe('midnight')">🌙 Midnight</button>
+    </div>
+  </div>
+
+  <div id="app" class="hidden">
+    <header>
+      <h1>🧘 Calm Companion</h1>
+      <div class="controls">
+        <div class="theme-controls">
+          <label>🎨 Theme:</label>
+          <select id="theme-selector" onchange="changeTheme(this.value)">
+            <option value="nature">🌿 Nature</option>
+            <option value="pastel">💗 Pastel</option>
+            <option value="cool">🧊 Cool</option>
+            <option value="sunset">🌅 Sunset</option>
+            <option value="ocean">🌊 Ocean</option>
+            <option value="forest">🌲 Forest</option>
+            <option value="midnight">🌙 Midnight</option>
+          </select>
+        </div>
+        <div class="font-controls">
+          <label>📝 Font Size:</label>
+          <button onclick="changeFontSize('small')" class="font-btn" data-size="small">A</button>
+          <button onclick="changeFontSize('medium')" class="font-btn active" data-size="medium">A</button>
+          <button onclick="changeFontSize('large')" class="font-btn" data-size="large">A</button>
+          <button onclick="changeFontSize('xl')" class="font-btn" data-size="xl">A</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <p>Hey there, how are you feeling right now?</p>
+      <div class="tool-buttons">
+        <button onclick="showBreathingOptions()" class="breathing-btn">🫁 Breathing</button>
+        <button onclick="startGrounding()" class="grounding-btn">🌍 Ground Me</button>
+        <button onclick="showEmergencyTools()" class="emergency-btn">🚨 I'm Panicking</button>
+        <button onclick="showQuickGrounding()" class="quick-grounding-btn">⚡ Quick Ground</button>
+        <button onclick="showGames()" class="games-btn">🎮 Distract Me</button>
+        <button onclick="showAffirmations()" class="affirmations-btn">💝 Affirmations</button>
+        <button onclick="showNatureSounds()" class="nature-btn">🎵 Nature Sounds</button>
+      </div>
+
+      <!-- Breathing Section -->
+      <div id="breathing-section" class="section hidden">
+        <h2>🫁 Breathing Exercises</h2>
+        <div class="breathing-options">
+          <button onclick="startBreathing('box', 4)" class="option-btn">Box Breathing (4-4-4-4)</button>
+          <button onclick="startBreathing('deep', 6)" class="option-btn">Deep Breathing (4-2-6)</button>
+          <button onclick="startBreathing('calm', 8)" class="option-btn">Calming (4-7-8)</button>
+          <button onclick="startBreathing('custom')" class="option-btn">Custom Timer</button>
+        </div>
+        <div id="breathing-box" class="hidden">
+          <div id="breathing-circle"></div>
+          <p id="breathing-text">Get ready…</p>
+          <div class="breathing-controls">
+            <button onclick="toggleVoiceGuidance()" id="voice-toggle">🔊 Voice Guide: ON</button>
+            <button onclick="stopBreathing()" class="stop-btn">Stop</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Emergency Tools Section -->
+      <div id="emergency-section" class="section hidden">
+        <h2>🚨 Emergency Coping Tools</h2>
+        <div class="emergency-message">
+          <p><strong>You're safe. This feeling will pass. Let's get through this together.</strong></p>
+        </div>
+        <div class="emergency-tools">
+          <button onclick="startIceBreaker()" class="emergency-tool">🧊 Ice Breaker</button>
+          <button onclick="start54321()" class="emergency-tool">🔢 5-4-3-2-1 Technique</button>
+          <button onclick="startRapidBreathing()" class="emergency-tool">💨 Rapid Calm</button>
+          <button onclick="showEmergencyContacts()" class="emergency-tool">📞 Get Help</button>
+        </div>
+      </div>
+
+      <!-- Grounding Section -->
+      <div id="grounding-section" class="section hidden">
+        <h2>🌍 Grounding Techniques</h2>
+        <div class="grounding-options">
+          <button onclick="start54321()" class="grounding-option">🔢 5-4-3-2-1 Technique</button>
+          <button onclick="startBodyScan()" class="grounding-option">🧘 Body Scan</button>
+          <button onclick="startBreathingAnchor()" class="grounding-option">⚓ Breathing Anchor</button>
+          <button onclick="startMindfulObservation()" class="grounding-option">👁️ Mindful Observation</button>
+          <button onclick="startProgressiveMuscle()" class="grounding-option">💪 Muscle Relaxation</button>
+          <button onclick="startColorGrounding()" class="grounding-option">🎨 Color Grounding</button>
+        </div>
+        <div id="grounding-content">
+          <p>Choose a grounding technique that feels right for you in this moment.</p>
+        </div>
+      </div>
+
+      <!-- Games Section -->
+      <div id="games-section" class="section hidden">
+        <h2>🎮 Distraction Games</h2>
+        <div class="games-grid">
+          <button onclick="startTapGame()" class="game-btn">🎯 Tap Circles</button>
+          <button onclick="startColorGame()" class="game-btn">🌈 Color Match</button>
+          <button onclick="startCountingGame()" class="game-btn">🔢 Count & Breathe</button>
+          <button onclick="startPatternGame()" class="game-btn">🔄 Pattern Focus</button>
+        </div>
+        <div id="game-area" class="hidden"></div>
+      </div>
+
+      <!-- Affirmations Section -->
+      <div id="affirmations-section" class="section hidden">
+        <h2>💝 Daily Affirmations</h2>
+        <div class="affirmation-controls">
+          <button onclick="getRandomAffirmation()" class="affirmation-btn">Get New Affirmation</button>
+          <button onclick="toggleAffirmationVoice()" id="affirmation-voice-toggle">🔊 Read Aloud</button>
+        </div>
+        <div id="affirmation-display">
+          <p id="affirmation-text">Click above to get your daily affirmation</p>
+        </div>
+      </div>
+
+      <!-- Nature Sounds Section -->
+      <div id="nature-sounds-section" class="section hidden">
+        <h2>🎵 Nature Sounds</h2>
+        <div class="sound-controls">
+          <div class="sound-options">
+            <button onclick="playNatureSound('rain')" class="sound-btn" data-sound="rain">🌧️ Rain</button>
+            <button onclick="playNatureSound('forest')" class="sound-btn" data-sound="forest">🌲 Forest</button>
+            <button onclick="playNatureSound('ocean')" class="sound-btn" data-sound="ocean">🌊 Ocean</button>
+            <button onclick="playNatureSound('birds')" class="sound-btn" data-sound="birds">🐦 Birds</button>
+            <button onclick="playNatureSound('wind')" class="sound-btn" data-sound="wind">💨 Wind</button>
+            <button onclick="playNatureSound('whitenoise')" class="sound-btn" data-sound="whitenoise">🌪️ White Noise</button>
+          </div>
+          <div class="volume-control">
+            <label>🔊 Volume:</label>
+            <input type="range" id="volume-slider" min="0" max="100" value="50" onchange="updateVolume(this.value)">
+          </div>
+        </div>
+        <div id="nature-visual" class="nature-visual"></div>
+        <div class="sound-timer">
+          <label>⏰ Timer (minutes):</label>
+          <select id="sound-timer" onchange="setSoundTimer(this.value)">
+            <option value="0">No timer</option>
+            <option value="5">5 minutes</option>
+            <option value="10">10 minutes</option>
+            <option value="15">15 minutes</option>
+            <option value="30">30 minutes</option>
+            <option value="60">1 hour</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Quick Grounding Section -->
+      <div id="quick-grounding-section" class="section hidden">
+        <h2>⚡ Quick Grounding</h2>
+        <p>Instant grounding techniques for immediate relief</p>
+        <div class="quick-options">
+          <button onclick="start30SecondGround()" class="quick-option">⏱️ 30-Second Reset</button>
+          <button onclick="startRealTimeBreathing()" class="quick-option">🫁 Live Breathing</button>
+          <button onclick="startInstantFocus()" class="quick-option">🎯 Instant Focus</button>
+          <button onclick="startSafetyAffirmation()" class="quick-option">🛡️ Safety Reminder</button>
+        </div>
+        <div id="quick-grounding-content">
+          <p>Choose a quick technique that feels right for you right now.</p>
+        </div>
+      </div>
+
+      <!-- Back to Menu Button -->
+      <div class="back-to-menu hidden">
+        <button onclick="showMainMenu()" class="back-btn">← Back to Menu</button>
+      </div>
+    </main>
+    <footer>
+      <p>You're safe here 💖</p>
+    </footer>
+  </div>
+</body>
+</html>
